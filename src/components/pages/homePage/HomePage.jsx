@@ -7,6 +7,7 @@ import desktop2560 from "../../../assets/images/home/hero/desktop/desktop_2560.w
 import mobile800 from "../../../assets/images/home/hero/mobile/mobile_800.webp";
 import mobile1200 from "../../../assets/images/home/hero/mobile/mobile_1200.webp";
 import mobile1600 from "../../../assets/images/home/hero/mobile/mobile_1600.webp";
+import { Link } from "react-router";
 
 export function HomePage() {
   return (
@@ -22,6 +23,18 @@ export function HomePage() {
         mobile1200={mobile1200}
         mobile1600={mobile1600}
       />
+
+      <nav>
+        <h3>Navigation</h3>
+        <ul>
+          <li>
+            <Link to="/shop">Explore our catalogue</Link>
+          </li>
+          <li>
+            <Link to="/checkout">Check your cart</Link>
+          </li>
+        </ul>
+      </nav>
     </>
   )
 }
