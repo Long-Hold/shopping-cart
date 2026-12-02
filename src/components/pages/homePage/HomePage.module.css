@@ -1,0 +1,28 @@
+.nav {
+  composes: flexCenter from "../../../styles/layout.module.css";
+  flex-flow: column nowrap;
+  gap: var(--standard-gap);
+  background-color: var(--faded-carbon);
+  padding: var(--container-padding);
+  border-radius: var(--radius-md);
+}
+
+.navText {
+  font-size: xx-large;
+  line-height: 1;
+}
+
+.navList {
+  composes: flexCenter from "../../../styles/layout.module.css";
+  flex-flow: row wrap;
+  gap: var(--half-standard-gap);
+  padding: var(--small-item-padding);
+}
+
+.navList li {
+  background-color: var(--ivory-white);
+  color: var(--warm-carbon);
+  padding: var(--small-item-padding);
+  border-radius: var(--radius-md);
+  font-size: large;
+}

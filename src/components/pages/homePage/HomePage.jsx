@@ -9,10 +9,12 @@ import mobile1200 from "../../../assets/images/home/hero/mobile/mobile_1200.webp
 import mobile1600 from "../../../assets/images/home/hero/mobile/mobile_1600.webp";
 import { Link } from "react-router";
 
+import styles from "./HomePage.module.css";
+
 export function HomePage() {
   return (
     <>
-      <Hero 
+      <Hero
         title={"Fakestore's Home"}
         caption={"Discover yourself."}
         alt={"A woman wearing a red dress in a grassy field"}
@@ -22,19 +24,24 @@ export function HomePage() {
         mobile800={mobile800}
         mobile1200={mobile1200}
         mobile1600={mobile1600}
+        overlay={<Navigation />}
       />
-
-      <nav>
-        <h3>Navigation</h3>
-        <ul>
-          <li>
-            <Link to="/shop">Explore our catalogue</Link>
-          </li>
-          <li>
-            <Link to="/checkout">Check your cart</Link>
-          </li>
-        </ul>
-      </nav>
     </>
+  )
+}
+
+function Navigation() {
+  return (
+    <nav className={styles.nav}>
+      <p className={styles.navText}>Something for every occasion.</p>
+      <ul className={styles.navList}>
+        <li>
+          <Link to="/shop">Explore our catalogue</Link>
+        </li>
+        <li>
+          <Link to="/checkout">Check your cart</Link>
+        </li>
+      </ul>
+    </nav>
   )
 }
