@@ -40,3 +40,17 @@
   color: var(--ivory-white);
   font-size: xx-large;
 }
+
+.figure,
+.overlay {
+  grid-area: 2 / 1;
+}
+
+.overlay {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  color: var(--ivory-white);
+  text-align: center;
+}

@@ -9,7 +9,8 @@ export function Hero({
   desktop2560,
   mobile800,
   mobile1200,
-  mobile1600
+  mobile1600,
+  overlay
 }) {
   return (
     <section className={styles.banner}>
@@ -36,6 +37,7 @@ export function Hero({
         </picture>
         <figcaption className={styles.caption}>{caption}</figcaption>
       </figure>
+      {overlay && <div className={styles.overlay}>{overlay}</div>}
     </section>
   )
 }

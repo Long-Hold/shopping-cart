@@ -84,3 +84,34 @@ test("renders the desktop source second, with all three widths and no media quer
   );
   expect(desktop).toHaveAttribute("sizes", "100vw");
 });
+
+test("renders the overlay content", () => {
+  renderHero({
+    overlay: (
+      <nav aria-label="Overlay">
+        <a href="/shop">Explore our catalogue</a>
+      </nav>
+    ),
+  });
+
+  expect(screen.getByRole("navigation", { name: "Overlay" })).toBeInTheDocument();
+  expect(
+    screen.getByRole("link", { name: /explore our catalogue/i }),
+  ).toBeInTheDocument();
+});
+
+test("the overlay is rendered outside the figure", () => {
+  renderHero({ overlay: <nav aria-label="Overlay" /> });
+
+  const overlay = screen.getByRole("navigation", { name: "Overlay" });
+  const figure = screen.getByRole("figure");
+
+  expect(figure).not.toContainElement(overlay);
+});
+
+test("does not render an overlay wrapper when there are no children", () => {
+  const { container } = render(<Hero {...props} />);
+
+  // Only the title and the figure should be direct children of the section
+  expect(container.querySelector("section").children).toHaveLength(2);
+});
