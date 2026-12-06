@@ -32,7 +32,7 @@ export function HomePage() {
 
 function Navigation() {
   return (
-    <nav className={styles.nav}>
+    <nav className={styles.nav} aria-label="Explore">
       <p className={styles.navText}>Something for every occasion.</p>
       <ul className={styles.navList}>
         <li>
