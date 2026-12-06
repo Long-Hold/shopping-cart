@@ -25,4 +25,12 @@
   padding: var(--small-item-padding);
   border-radius: var(--radius-md);
   font-size: large;
+  text-transform: capitalize;
+  transition: background-color ease-in 0.2s;
+  font-weight: bold;
+}
+
+.navList li:hover,
+.navList li:focus-visible {
+  background-color: var(--hover-bg-light);
 }

@@ -22,6 +22,7 @@
   --radius-sm: 5px;
   --radius-md: 0.5rem;
   --hover-bg: #3d3b38;
+  --hover-bg-light: color-mix(in srgb, var(--ivory-white), var(--warm-carbon) 25%);
   --focus-ring: 2px solid rgb(2 249 2);
 }
 
