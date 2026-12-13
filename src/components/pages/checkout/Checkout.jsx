@@ -41,6 +41,12 @@ function CartItem({product}) {
           >
             <Icon path={mdiMinus} size={0.8} aria-hidden="true" />
           </button>
+          <label
+            className="visuallyHidden"
+            htmlFor={inputId}
+          >
+              Quantity
+          </label>
           <input
             type="number"
             id={inputId}
@@ -58,7 +64,6 @@ function CartItem({product}) {
             <Icon path={mdiPlus} size={0.8} aria-hidden="true" />
           </button>
         </div>
-
     </>
   )
 }
