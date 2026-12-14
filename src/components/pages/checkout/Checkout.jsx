@@ -7,12 +7,23 @@ import { Icon } from "@mdi/react";
 import { mdiMinus, mdiPlus, mdiCartRemove } from "@mdi/js";
 import { useState } from "react";
 
+const TAX_RATE = 0.13;
+
 export function Checkout() {
   const items = useCartStore((state) => state.items);
   const removeFromCart = useCartStore((state) => state.removeFromCart);
   const updateQuantity = useCartStore((state) => state.updateQuantity);
 
-  console.log(Object.values(items))
+  const formatCurrency = (cents) => 
+    new Intl.NumberFormat("en-CA", { style: "currency", currency: "CAD" }).format(cents / 100);
+
+  const subTotalCents = Object.values(items).reduce(
+    (sum, {price, quantity}) => sum + Math.round(price * 100) * quantity, 0
+  );
+
+  const taxCents = Math.round(subTotalCents * TAX_RATE);
+  const totalCents = subTotalCents + taxCents;
+
   return (
     <>
       <h2>Checkout</h2>
@@ -32,6 +43,31 @@ export function Checkout() {
             })
           }
         </ul>
+      </section>
+
+      <section aria-labelledby="order-summary-heading">
+        <h3 id="order-summary-heading">Order summary</h3>
+        <dl>
+          <div>
+            <dt>Subtotal</dt>
+            <dd>{formatCurrency(subTotalCents)}</dd>
+          </div>
+
+          <div>
+            <dt>Tax</dt>
+            <dd>{formatCurrency(taxCents)}</dd>
+          </div>
+
+          <div>
+            <dt>Total</dt>
+            <dd>{formatCurrency(totalCents)}</dd>
+          </div>
+        </dl>
+        <button
+          type="button"
+        >
+          Checkout
+        </button>
       </section>
     </>
   )
