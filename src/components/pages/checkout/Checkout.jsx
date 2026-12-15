@@ -7,6 +7,8 @@ import { Icon } from "@mdi/react";
 import { mdiMinus, mdiPlus, mdiCartRemove } from "@mdi/js";
 import { useState } from "react";
 
+import styles from "./Checkout.module.css";
+
 const TAX_RATE = 0.13;
 
 export function Checkout() {
@@ -26,49 +28,48 @@ export function Checkout() {
 
   return (
     <>
-      <h2>Checkout</h2>
-      <section aria-label="Cart items">
-        <ul>
-          {
-            Object.values(items).map((item) => {
-              return (
-                <li key={item.id}>
-                  <CartItem 
-                    product={item}
-                    removeFromCart={removeFromCart}
-                    updateQuantity={updateQuantity}  
-                  />
-                </li>
-              )
-            })
-          }
-        </ul>
-      </section>
-
-      <section aria-labelledby="order-summary-heading">
-        <h3 id="order-summary-heading">Order summary</h3>
-        <dl>
-          <div>
-            <dt>Subtotal</dt>
-            <dd>{formatCurrency(subTotalCents)}</dd>
-          </div>
-
-          <div>
-            <dt>Tax</dt>
-            <dd>{formatCurrency(taxCents)}</dd>
-          </div>
-
-          <div>
-            <dt>Total</dt>
-            <dd>{formatCurrency(totalCents)}</dd>
-          </div>
-        </dl>
-        <button
-          type="button"
-        >
-          Checkout
-        </button>
-      </section>
+      <div>
+        <h2>Checkout</h2>
+        <section aria-label="Cart items">
+          <ul>
+            {
+              Object.values(items).map((item) => {
+                return (
+                  <li key={item.id}>
+                    <CartItem
+                      product={item}
+                      removeFromCart={removeFromCart}
+                      updateQuantity={updateQuantity}
+                    />
+                  </li>
+                )
+              })
+            }
+          </ul>
+        </section>
+        <section aria-labelledby="order-summary-heading">
+          <h3 id="order-summary-heading">Order summary</h3>
+          <dl>
+            <div>
+              <dt>Subtotal</dt>
+              <dd>{formatCurrency(subTotalCents)}</dd>
+            </div>
+            <div>
+              <dt>Tax</dt>
+              <dd>{formatCurrency(taxCents)}</dd>
+            </div>
+            <div>
+              <dt>Total</dt>
+              <dd>{formatCurrency(totalCents)}</dd>
+            </div>
+          </dl>
+          <button
+            type="button"
+          >
+            Checkout
+          </button>
+        </section>
+      </div>
     </>
   )
 }
