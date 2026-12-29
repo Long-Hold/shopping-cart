@@ -49,7 +49,7 @@ export function Checkout() {
         </section>
         <section className={styles.summary} aria-labelledby="order-summary-heading">
           <h3 id="order-summary-heading">Order summary</h3>
-          <dl>
+          <dl className={styles.summaryList}>
             <div>
               <dt>Subtotal</dt>
               <dd>{formatCurrency(subTotalCents)}</dd>

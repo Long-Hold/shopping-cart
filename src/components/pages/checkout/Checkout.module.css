@@ -6,6 +6,7 @@
   grid-template-areas: 
     "header header"
     "cart summary";
+  justify-content: center;
 }
 
 .header {
@@ -14,6 +15,16 @@
 }
 
 .summary {
-  composes: flexCenter from "../../../styles/layout.module.css";
-  flex-flow: column nowrap;
+  background-color: var(--warm-carbon);
+  color: var(--ivory-white);
+  height: fit-content;
+  padding: var(--small-item-padding);
+  border-radius: var(--radius-md);
+}
+
+.summaryList div {
+  display: flex;
+  flex-flow: row nowrap;
+  justify-content: space-between;
+  gap: var(--half-standard-gap);
 }
