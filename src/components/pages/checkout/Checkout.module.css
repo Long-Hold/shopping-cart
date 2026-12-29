@@ -1,0 +1,19 @@
+.checkoutSection {
+  padding: var(--container-padding);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto 1fr;
+  grid-template-areas: 
+    "header header"
+    "cart summary";
+}
+
+.header {
+  grid-area: header;
+  text-align: center;
+}
+
+.summary {
+  composes: flexCenter from "../../../styles/layout.module.css";
+  flex-flow: column nowrap;
+}

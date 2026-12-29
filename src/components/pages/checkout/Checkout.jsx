@@ -28,8 +28,8 @@ export function Checkout() {
 
   return (
     <>
-      <div>
-        <h2>Checkout</h2>
+      <div className={styles.checkoutSection}>
+        <h2 className={styles.header}>Checkout</h2>
         <section aria-label="Cart items">
           <ul>
             {
@@ -47,7 +47,7 @@ export function Checkout() {
             }
           </ul>
         </section>
-        <section aria-labelledby="order-summary-heading">
+        <section className={styles.summary} aria-labelledby="order-summary-heading">
           <h3 id="order-summary-heading">Order summary</h3>
           <dl>
             <div>
